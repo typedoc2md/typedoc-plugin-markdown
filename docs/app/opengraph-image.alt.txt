@@ -1,0 +1,1 @@
+typedoc-plugin-markdown: generate TypeScript API documentation as Markdown
