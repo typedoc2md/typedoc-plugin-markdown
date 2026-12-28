@@ -10,7 +10,7 @@ description: 'Release notes for typedoc-plugin-markdown, listing the changes in 
 
 - Apply `sanitizeComments` to descriptions in the index when `indexFormat` is `table` - thanks @zachariah-mithani.
 - Apply `sanitizeComments` to all other comments, including `@returns`, union members, and the names and descriptions of groups and categories. Tags next to backslashes or unmatched backticks are now escaped too.
-- Render `~~~` code blocks, and code blocks containing backticks, as inline code inside table cells.
+- In `table` layouts, convert `~~~` code blocks, and code blocks containing backticks, to inline code correctly.
 
 ## 4.14.1 (2026-10-19)
 
