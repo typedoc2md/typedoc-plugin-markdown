@@ -27,4 +27,26 @@ describe('typedoc-plugin-markdown (Utils / formatTableCell)', () => {
   it('should not escape pipes that are already escaped', () => {
     assert.strictEqual(formatTableCell('`a` \\| `b`'), '`a` \\| `b`');
   });
+
+  it('should convert tilde code blocks', () => {
+    assert.strictEqual(formatTableCell('~~~ts\n<b>\n~~~'), '`<b>`');
+  });
+
+  it('should keep code containing backticks as code', () => {
+    assert.strictEqual(
+      formatTableCell('```ts\na ` <b> ` b\n```'),
+      '`` a ` <b> ` b ``',
+    );
+  });
+
+  it('should keep code with longer delimiters as code', () => {
+    assert.strictEqual(
+      formatTableCell('````md\n```\n<b>\n```\n````'),
+      '```` ``` <b> ``` ````',
+    );
+  });
+
+  it('should not convert fences inside inline code', () => {
+    assert.strictEqual(formatTableCell('`a ~~~ b ~~~`'), '`a ~~~ b ~~~`');
+  });
 });

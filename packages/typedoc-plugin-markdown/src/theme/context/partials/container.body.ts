@@ -1,6 +1,7 @@
 import { heading, horizontalRule } from '@plugin/libs/markdown/index.js';
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
 import {
+  applySanitizeComments,
   isNoneSection,
   sortNoneSectionFirst,
 } from '@plugin/theme/lib/index.js';
@@ -47,7 +48,7 @@ export function body(
               group.children.every((child) => this.router.hasOwnDocument(child))
             ) {
               if (!isNoneSection(group)) {
-                md.push(heading(options.headingLevel, group.title));
+                md.push(heading(options.headingLevel, applySanitizeComments(this, group.title)));
               }
               md.push(this.partials.groupIndex(group));
             } else {

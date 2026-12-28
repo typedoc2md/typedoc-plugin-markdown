@@ -1,7 +1,9 @@
 import { heading } from '@plugin/libs/markdown/index.js';
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
 import {
+  applySanitizeComments,
   isNoneSection,
+  renderCommentParts,
   sortNoneSectionFirst,
 } from '@plugin/theme/lib/index.js';
 import {
@@ -35,19 +37,19 @@ export function groups(
         md.push(heading(options.headingLevel, i18n.theme_packages()));
       } else {
         if (!isNoneSection(group)) {
-          md.push(heading(options.headingLevel, group.title));
+          md.push(heading(options.headingLevel, applySanitizeComments(this, group.title)));
         }
       }
       if (group.description) {
-        md.push(this.helpers.getCommentParts(group.description));
+        md.push(renderCommentParts(this, group.description));
       }
       if (group.categories) {
         group.categories.sort(sortNoneSectionFirst).forEach((categoryGroup) => {
           if (!isNoneSection(categoryGroup)) {
-            md.push(heading(options.headingLevel + 1, categoryGroup.title));
+            md.push(heading(options.headingLevel + 1, applySanitizeComments(this, categoryGroup.title)));
           }
           if (categoryGroup.description) {
-            md.push(this.helpers.getCommentParts(categoryGroup.description));
+            md.push(renderCommentParts(this, categoryGroup.description));
           }
           md.push(this.partials.groupIndex(categoryGroup));
         });
@@ -62,10 +64,10 @@ export function groups(
       const isEventProps = getGroupTitle(group.title) === 'Events';
       if (group.categories) {
         if (!isNoneSection(group)) {
-          md.push(heading(options.headingLevel, getGroupTitle(group.title)));
+          md.push(heading(options.headingLevel, applySanitizeComments(this, getGroupTitle(group.title))));
         }
         if (group.description) {
-          md.push(this.helpers.getCommentParts(group.description));
+          md.push(renderCommentParts(this, group.description));
         }
         md.push(
           this.partials.categories(group.categories, {
@@ -84,11 +86,11 @@ export function groups(
         );
 
         if (!isNoneSection(group)) {
-          md.push(heading(options.headingLevel, getGroupTitle(group.title)));
+          md.push(heading(options.headingLevel, applySanitizeComments(this, getGroupTitle(group.title))));
         }
 
         if (group.description) {
-          md.push(this.helpers.getCommentParts(group.description));
+          md.push(renderCommentParts(this, group.description));
         }
         if (
           isPropertiesGroup &&

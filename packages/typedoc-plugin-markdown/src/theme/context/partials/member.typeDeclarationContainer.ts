@@ -1,5 +1,6 @@
 import { heading } from '@plugin/libs/markdown/index.js';
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
+import { applySanitizeComments } from '@plugin/theme/lib/index.js';
 import { DeclarationReflection, i18n, ReflectionKind } from 'typedoc';
 
 export function typeDeclarationContainer(
@@ -49,7 +50,12 @@ export function typeDeclarationContainer(
     if (!opts.nested && typeDeclaration?.children?.length) {
       if (typeDeclaration.categories) {
         typeDeclaration.categories.forEach((category) => {
-          md.push(heading(opts.headingLevel, category.title));
+          md.push(
+            heading(
+              opts.headingLevel,
+              applySanitizeComments(this, category.title),
+            ),
+          );
           md.push(
             this.partials.typeDeclaration(
               category as unknown as DeclarationReflection,

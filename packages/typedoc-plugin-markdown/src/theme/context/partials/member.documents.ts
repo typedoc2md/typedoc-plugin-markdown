@@ -1,5 +1,6 @@
 import { heading } from '@plugin/libs/markdown/index.js';
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
+import { applySanitizeComments } from '@plugin/theme/lib/index.js';
 import {
   ContainerReflection,
   DeclarationReflection,
@@ -18,7 +19,12 @@ export function documents(
   );
   if (docGroups?.length) {
     docGroups.forEach((reflectionGroup) => {
-      md.push(heading(options.headingLevel, reflectionGroup.title));
+      md.push(
+        heading(
+          options.headingLevel,
+          applySanitizeComments(this, reflectionGroup.title),
+        ),
+      );
       md.push(this.partials.groupIndex(reflectionGroup));
     });
   }
