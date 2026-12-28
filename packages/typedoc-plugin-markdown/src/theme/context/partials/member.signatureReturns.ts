@@ -1,5 +1,6 @@
 import { heading } from '@plugin/libs/markdown/index.js';
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
+import { renderCommentParts } from '@plugin/theme/lib/index.js';
 import {
   DeclarationReflection,
   i18n,
@@ -16,7 +17,7 @@ export function signatureReturns(
 
   const returnsTag = model.comment?.getTag('@returns');
   const returnsComment = returnsTag
-    ? this.helpers.getCommentParts(returnsTag.content)
+    ? renderCommentParts(this, returnsTag.content)
     : undefined;
 
   const typeDeclaration = (model.type as any)

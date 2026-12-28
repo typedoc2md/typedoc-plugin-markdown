@@ -2,6 +2,7 @@ import { codeBlock } from '@plugin/libs/markdown/code-block.js';
 import { heading } from '@plugin/libs/markdown/heading.js';
 import { horizontalRule } from '@plugin/libs/markdown/horizontal-rule.js';
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
+import { renderCommentParts } from '@plugin/theme/lib/index.js';
 import {
   DeclarationReflection,
   i18n,
@@ -39,7 +40,7 @@ export function typeDeclarationUnionContainer(
         md.push(useCodeBlocks ? codeBlock(typeOut) : typeOut);
 
         if (elementSummaries?.[i]) {
-          md.push(this.helpers.getCommentParts(elementSummaries[i]));
+          md.push(renderCommentParts(this, elementSummaries[i]));
         }
 
         if (this.helpers.hasUsefulTypeDetails(type)) {
@@ -55,7 +56,7 @@ export function typeDeclarationUnionContainer(
         md.push(`${this.partials.someType(type)}`);
 
         if (elementSummaries?.[i]) {
-          md.push(this.helpers.getCommentParts(elementSummaries[i]));
+          md.push(renderCommentParts(this, elementSummaries[i]));
         }
       }
 

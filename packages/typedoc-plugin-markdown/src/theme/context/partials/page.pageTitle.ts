@@ -1,6 +1,7 @@
 import { strikeThrough } from '@plugin/libs/markdown/index.js';
 import { escapeChars, unEscapeChars } from '@plugin/libs/utils/index.js';
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
+import { applySanitizeComments } from '@plugin/theme/lib/index.js';
 import { PageTitleTemplatePlaceholders } from '@plugin/types/theme.js';
 import {
   DeclarationReflection,
@@ -51,7 +52,8 @@ export function pageTitle(this: MarkdownThemeContext): string {
   const kind = ReflectionKind.singularString(page.model.kind);
   const keyword = getKeyword(page.model as DeclarationReflection);
   const codeKeyword = getCodeKeyword(page.model as DeclarationReflection);
-  const group = getOwningGroupTitle(page.model);
+  const groupTitle = getOwningGroupTitle(page.model);
+  const group = groupTitle && applySanitizeComments(this, groupTitle);
 
   const shouldStrikethrough =
     page.model?.isDeprecated() &&

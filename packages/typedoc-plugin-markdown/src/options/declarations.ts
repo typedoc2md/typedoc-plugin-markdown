@@ -814,6 +814,8 @@ export const textContentMappings: Partial<DeclarationOption> = {
  * - Comments contain invalid syntax that (in the case of MDX) will cause breaking parsing errors.
  * - Although most parsers use XSS filters, this option provides an additional layer of XSS security.
  *
+ * This option should not be relied on as the only protection against XSS. If you document source code that you do not trust, also sanitize the rendered HTML in your site's own pipeline.
+ *
  * @category Utility
  */
 export const sanitizeComments: Partial<DeclarationOption> = {

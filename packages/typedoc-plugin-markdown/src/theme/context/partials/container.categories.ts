@@ -1,7 +1,9 @@
 import { heading } from '@plugin/libs/markdown/index.js';
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
 import {
+  applySanitizeComments,
   isNoneSection,
+  renderCommentParts,
   sortNoneSectionFirst,
 } from '@plugin/theme/lib/index.js';
 import {
@@ -18,10 +20,10 @@ export function categories(
   models.sort(sortNoneSectionFirst).forEach((category) => {
     if (category.children.every((child) => this.router.hasOwnDocument(child))) {
       if (!isNoneSection(category)) {
-        md.push(heading(options.headingLevel, category.title));
+        md.push(heading(options.headingLevel, applySanitizeComments(this, category.title)));
       }
       if (category.description) {
-        md.push(this.helpers.getCommentParts(category.description));
+        md.push(renderCommentParts(this, category.description));
       }
       md.push(this.partials.groupIndex(category));
     } else {
@@ -30,10 +32,10 @@ export function categories(
       ).filter(child => child.isDeclaration());
       if (categoryChildren.length) {
         if (!isNoneSection(category)) {
-          md.push(heading(options.headingLevel, category.title));
+          md.push(heading(options.headingLevel, applySanitizeComments(this, category.title)));
         }
         if (category.description) {
-          md.push(this.helpers.getCommentParts(category.description));
+          md.push(renderCommentParts(this, category.description));
         }
         md.push(
           this.partials.members(categoryChildren, {

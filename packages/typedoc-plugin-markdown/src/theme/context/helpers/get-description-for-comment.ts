@@ -1,4 +1,5 @@
 import { MarkdownThemeContext } from '@plugin/theme/index.js';
+import { applySanitizeComments } from '@plugin/theme/lib/index.js';
 import { Comment } from 'typedoc';
 
 export function getDescriptionForComment(
@@ -6,10 +7,12 @@ export function getDescriptionForComment(
   comment: Comment,
 ): string | null {
   if (comment?.summary?.length) {
-    return this.helpers
+    const description = this.helpers
       .getCommentParts(comment.summary)
       ?.split(/(\r?\n){2}/)[0]
       .replace(/\r?\n/g, ' ');
+    // Sanitized last, as shortening the text can cut a code block in half.
+    return applySanitizeComments(this, description);
   }
   return null;
 }
