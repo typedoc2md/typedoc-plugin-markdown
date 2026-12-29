@@ -302,6 +302,19 @@ entry tells users nothing they can act on.
 `build-all` across the workspaces in dependency order, so every `dist` is
 freshly built before `changeset publish` starts.
 
+**CI stages packages; a maintainer approves them.** The npm trusted publishers
+allow `npm stage publish` only, so `stagedPublishing` in `.changeset/config.json`
+must stay on — a direct `npm publish` from CI is rejected. Nothing is live until
+each staged package is approved on npm with 2FA. Approve
+`typedoc-docusaurus-theme` before `docusaurus-plugin-typedoc`, which depends on
+it.
+
+Git tags, GitHub releases and the changelog-dates pull request are all created
+when packages are *staged*, not when they are approved. Approve before pushing
+anything else to `main`, that pull request included: the Release workflow runs
+on every push, and tries to stage any version that is not yet live again, which
+npm rejects.
+
 **`prepublishOnly` must not run `npm run build`.** Changesets publishes every
 package *concurrently*, and each `prebuild` begins with `rm -rf dist`. Because
 `docusaurus-plugin-typedoc` depends on `typedoc-docusaurus-theme` and imports
@@ -312,7 +325,7 @@ broke the 1.4.3 release, leaving six of seven packages published. The
 nothing but the race.
 
 **The changelog dates arrive as a pull request — merge it or they never land.**
-Changesets writes version headings without dates; after publishing, the Release
+Changesets writes version headings without dates; after staging, the Release
 workflow adds them and syncs `docs/content`, commits to
 `chore/release-changelog-dates` and opens a PR. It cannot push to `main`
 directly — branch protection rejects that with `GH006`, which silently cost the
@@ -329,7 +342,7 @@ accumulates the next release's dates rather than conflicting.
 
 **The compatibility table is updated by the release.** The table in
 `docs/content/docs/releases.mdx` maps plugin version ranges to the TypeDoc
-version they support. After publishing, the Release workflow runs
+version they support. After staging, the Release workflow runs
 `devtools/scripts/compatibility-table.mjs`, which reads the core plugin's
 version and `typedoc` peer range from its `package.json` and puts the result
 in the same pull request as the changelog dates — so, like the dates, it only
