@@ -112,6 +112,7 @@ Module comments
 - [templateVariableString](variables/templateVariableString.md)
 - [typedef](variables/typedef.md)
 - [typeOperatorVariable](variables/typeOperatorVariable.md)
+- [variableWithFunctionMembers](variables/variableWithFunctionMembers.md)
 - [variableWithOverloadedMethods](variables/variableWithOverloadedMethods.md)
 
 ## Functions

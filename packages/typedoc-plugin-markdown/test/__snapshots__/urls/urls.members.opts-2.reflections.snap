@@ -123,5 +123,6 @@
   "variables/templateVariableString.md",
   "variables/typeOperatorVariable.md",
   "variables/typedef.md",
+  "variables/variableWithFunctionMembers.md",
   "variables/variableWithOverloadedMethods.md"
 ]

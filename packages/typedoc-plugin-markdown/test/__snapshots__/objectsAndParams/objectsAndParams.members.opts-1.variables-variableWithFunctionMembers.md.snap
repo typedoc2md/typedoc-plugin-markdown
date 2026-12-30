@@ -1,0 +1,103 @@
+# Variable: variableWithFunctionMembers
+
+> `const` **variableWithFunctionMembers**: \{ `withConstraint`: \<`T` *extends* `unknown`[]\>(`args`: `T`) => `void`; `withDefault`: (`a`: `string`, `b?`: `number`) => `void`; `withObjectConstraint`: \<`T` *extends* \{ `a`: `string`; `b`: `number`; \}\>(`args`: `T`) => `void`; `withTypeDefault`: \<`T` *extends* `string` = `"a"`\>(`arg`: `T`) => `void`; `methodWithDefault`(`a`: `string`, `b?`: `number`): `void`; \}
+
+Comments for variable with function members
+
+## Type Declaration
+
+### withConstraint
+
+> **withConstraint**: \<`T` *extends* `unknown`[]\>(`args`: `T`) => `void`
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* `unknown`[]
+
+#### Parameters
+
+##### args
+
+`T`
+
+#### Returns
+
+`void`
+
+### withDefault
+
+> **withDefault**: (`a`: `string`, `b?`: `number`) => `void`
+
+#### Parameters
+
+##### a
+
+`string`
+
+##### b?
+
+`number` = `0`
+
+#### Returns
+
+`void`
+
+### withObjectConstraint
+
+> **withObjectConstraint**: \<`T` *extends* \{ `a`: `string`; `b`: `number`; \}\>(`args`: `T`) => `void`
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* \{ `a`: `string`; `b`: `number`; \}
+
+#### Parameters
+
+##### args
+
+`T`
+
+#### Returns
+
+`void`
+
+### withTypeDefault
+
+> **withTypeDefault**: \<`T` *extends* `string` = `"a"`\>(`arg`: `T`) => `void`
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* `string` = `"a"`
+
+#### Parameters
+
+##### arg
+
+`T`
+
+#### Returns
+
+`void`
+
+### methodWithDefault()
+
+> **methodWithDefault**(`a`: `string`, `b?`: `number`): `void`
+
+#### Parameters
+
+##### a
+
+`string`
+
+##### b?
+
+`number` = `0`
+
+#### Returns
+
+`void`

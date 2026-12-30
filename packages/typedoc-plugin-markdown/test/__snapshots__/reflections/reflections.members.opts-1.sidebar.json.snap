@@ -549,6 +549,12 @@
         "isDeprecated": false
       },
       {
+        "title": "variableWithFunctionMembers",
+        "kind": 32,
+        "path": "variables/variableWithFunctionMembers.md",
+        "isDeprecated": false
+      },
+      {
         "title": "variableWithOverloadedMethods",
         "kind": 32,
         "path": "variables/variableWithOverloadedMethods.md",

@@ -20,9 +20,7 @@ export function functionType(
         ? `${fn.flags?.isAbstract ? 'abstract ' : ''}new `
         : '';
     const typeParams = fn.typeParameters
-      ? `${this.helpers.getAngleBracket('<')}${fn.typeParameters
-          .map((typeParameter) => backTicks(typeParameter.name))
-          .join(', ')}${this.helpers.getAngleBracket('>')}`
+      ? `${this.helpers.getAngleBracket('<')}${this.helpers.getTypeParameters(fn.typeParameters)}${this.helpers.getAngleBracket('>')}`
       : '';
     const showParameterType =
       options?.forceParameterType || this.options.getValue('expandParameters');
@@ -33,8 +31,10 @@ export function functionType(
             param.type as SomeType,
             typeOptions,
           );
+          const optional =
+            param.flags?.isOptional || param.defaultValue ? '?' : '';
           const paramItem = [
-            `${param.flags?.isRest ? '...' : ''}${backTicks(`${param.name}${param.flags?.isOptional ? '?' : ''}`)}`,
+            `${param.flags?.isRest ? '...' : ''}${backTicks(`${param.name}${optional}`)}`,
           ];
           if (showParameterType) {
             paramItem.push(paramType);

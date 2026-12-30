@@ -1,0 +1,62 @@
+# Variable: variableWithFunctionMembers
+
+```ts
+const variableWithFunctionMembers: {
+  withConstraint: <T extends unknown[]>(args: T) => void;
+  withDefault: (a: string, b?: number) => void;
+  withObjectConstraint: <T extends {
+     a: string;
+     b: number;
+  }>(args: T) => void;
+  withTypeDefault: <T extends string = "a">(arg: T) => void;
+  methodWithDefault(a: string, b?: number): void;
+};
+```
+
+Comments for variable with function members
+
+## Type Declaration
+
+### withConstraint
+
+```ts
+<T extends unknown[]>(args: T) => void
+```
+
+### withDefault
+
+```ts
+(a: string, b?: number) => void
+```
+
+### withObjectConstraint
+
+```ts
+<T extends {
+  a: string;
+  b: number;
+}>(args: T) => void
+```
+
+### withTypeDefault
+
+```ts
+<T extends string = "a">(arg: T) => void
+```
+
+### methodWithDefault()
+
+```ts
+methodWithDefault(a: string, b?: number): void;
+```
+
+#### Parameters
+
+| Parameter | Type | Default value |
+| :------ | :------ | :------ |
+| `a` | `string` | `undefined` |
+| `b?` | `number` | `0` |
+
+#### Returns
+
+`void`

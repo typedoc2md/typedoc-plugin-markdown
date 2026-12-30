@@ -44,4 +44,12 @@ describe(`typedoc-plugin-markdown (Integration /Variable Reflection)`, () => {
       'variables/variableWithOverloadedMethods.md',
     );
   });
+
+  it(`should compile variable with function members`, () => {
+    expectFileToEqual(
+      'reflections',
+      'members',
+      'variables/variableWithFunctionMembers.md',
+    );
+  });
 });
