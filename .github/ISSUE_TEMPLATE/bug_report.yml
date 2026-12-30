@@ -9,7 +9,7 @@ body:
       options:
         - 'typedoc-plugin-markdown'
         - 'typedoc-plugin-frontmatter'
-        - 'typdedoc-plugin-remark'
+        - 'typedoc-plugin-remark'
         - 'typedoc-vitepress-theme'
         - 'typedoc-github-wiki-theme'
         - 'typedoc-gitlab-wiki-theme'
@@ -20,15 +20,21 @@ body:
   - type: textarea
     attributes:
       label: Describe the issue
-      description: Please describe what the issue and provide as many details as possible. If the issue is regarding data, please also confirm that issue is not reproducible with the default HTML theme.
+      description: Please describe the issue with as many details as possible. If content is missing or wrong, please also confirm that the issue is not reproducible with the default HTML theme.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Minimal reproduction
+      description: Please provide the smallest TypeScript source that shows the issue and the markdown it generates. If the issue is not about generated output, provide the steps to reproduce it instead.
     validations:
       required: true
   - type: textarea
     attributes:
       label: TypeDoc configuration
-      description: Please provide TypeDoc and plugin versions and your options file or list of options you have set.
+      description: Please provide TypeDoc, plugin and TypeScript versions and your options file or list of options you have set.
     validations:
-      required: false
+      required: true
   - type: textarea
     attributes:
       label: Expected behavior
