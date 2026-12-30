@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.14.3
+
+### Patch Changes
+
+- Mark parameters with default values as optional in function types ([#962](https://github.com/typedoc2md/typedoc-plugin-markdown/issues/962)).
+- Include type parameter constraints and defaults in function types when `expandParameters` is set ([#962](https://github.com/typedoc2md/typedoc-plugin-markdown/issues/962)).
+
 ## 4.14.2 (2026-12-28)
 
 ### Patch Changes
