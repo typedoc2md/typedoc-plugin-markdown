@@ -1,0 +1,105 @@
+# Variable: variableWithFunctionMembers
+
+> `const` **variableWithFunctionMembers**: `object`
+
+Defined in: [variables.ts:1](http://source-url)
+
+Comments for variable with function members
+
+## Type Declaration
+
+### withConstraint
+
+> **withConstraint**: \<`T`\>(`args`) => `void`
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* `unknown`[]
+
+#### Parameters
+
+##### args
+
+`T`
+
+#### Returns
+
+`void`
+
+### withDefault
+
+> **withDefault**: (`a`, `b?`) => `void`
+
+#### Parameters
+
+##### a
+
+`string`
+
+##### b?
+
+`number` = `0`
+
+#### Returns
+
+`void`
+
+### withObjectConstraint
+
+> **withObjectConstraint**: \<`T`\>(`args`) => `void`
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* `object`
+
+#### Parameters
+
+##### args
+
+`T`
+
+#### Returns
+
+`void`
+
+### withTypeDefault
+
+> **withTypeDefault**: \<`T`\>(`arg`) => `void`
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* `string` = `"a"`
+
+#### Parameters
+
+##### arg
+
+`T`
+
+#### Returns
+
+`void`
+
+### methodWithDefault()
+
+> **methodWithDefault**(`a`, `b?`): `void`
+
+#### Parameters
+
+##### a
+
+`string`
+
+##### b?
+
+`number` = `0`
+
+#### Returns
+
+`void`

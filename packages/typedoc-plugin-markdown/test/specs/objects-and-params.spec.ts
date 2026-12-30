@@ -96,4 +96,12 @@ describe(`typedoc-plugin-markdown (Integration / Objects and Params)`, () => {
       'type-aliases/MarkdownLikeLiterals.md',
     );
   });
+
+  it(`should compile variable with function members`, () => {
+    expectFileToEqual(
+      'objectsAndParams',
+      'members',
+      'variables/variableWithFunctionMembers.md',
+    );
+  });
 });

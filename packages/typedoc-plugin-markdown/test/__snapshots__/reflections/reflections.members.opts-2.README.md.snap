@@ -122,6 +122,7 @@ Module comments
 | [templateVariableString](variables/templateVariableString.md) | A template variable string |
 | [typedef](variables/typedef.md) | - |
 | [typeOperatorVariable](variables/typeOperatorVariable.md) | Comments for typeOperatorVariable |
+| [variableWithFunctionMembers](variables/variableWithFunctionMembers.md) | Comments for variable with function members |
 | [variableWithOverloadedMethods](variables/variableWithOverloadedMethods.md) | Comments for variable with overloaded methods |
 
 ## Functions

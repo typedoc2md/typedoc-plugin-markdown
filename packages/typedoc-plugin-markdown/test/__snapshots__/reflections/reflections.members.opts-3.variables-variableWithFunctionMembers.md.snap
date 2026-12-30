@@ -1,0 +1,19 @@
+# Variable: variableWithFunctionMembers
+
+```ts
+const variableWithFunctionMembers: object;
+```
+
+Defined in: [variables.ts:1](http://source-url)
+
+Comments for variable with function members
+
+## Type Declaration
+
+| Name | Type |
+| :------ | :------ |
+| <a id="property-withconstraint"></a> `withConstraint()` | \<`T` *extends* `unknown`[]\>(`args`: `T`) => `void` |
+| <a id="property-withdefault"></a> `withDefault()` | (`a`: `string`, `b?`: `number`) => `void` |
+| <a id="property-withobjectconstraint"></a> `withObjectConstraint()` | \<`T` *extends* `object`\>(`args`: `T`) => `void` |
+| <a id="property-withtypedefault"></a> `withTypeDefault()` | \<`T` *extends* `string` = `"a"`\>(`arg`: `T`) => `void` |
+| `methodWithDefault()` | (`a`: `string`, `b?`: `number`) => `void` |

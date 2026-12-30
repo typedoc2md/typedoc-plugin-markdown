@@ -98,3 +98,16 @@ export const variableWithOverloadedMethods: {
   method(a: number): number;
   inner: { fn(): void };
 } = null as any;
+
+/**
+ * Comments for variable with function members
+ */
+export const variableWithFunctionMembers = {
+  withDefault: (a: string, b: number = 0): void => {},
+  methodWithDefault(a: string, b: number = 0): void {},
+  withConstraint: <T extends Array<unknown>>(args: T): void => {},
+  withObjectConstraint: <T extends { a: string; b: number }>(
+    args: T,
+  ): void => {},
+  withTypeDefault: <T extends string = 'a'>(arg: T): void => {},
+};
